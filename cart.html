@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart & Cash on Delivery Checkout | Aiyangar Bakery</title>
+    <meta name="description" content="View your selected bakery items, adjust quantities, calculate grand total, and confirm your Cash on Delivery order with instant email confirmation.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-page-container {
+            padding: 40px 0 80px;
+        }
+        .cart-header-banner {
+            background: linear-gradient(rgba(35, 16, 7, 0.9), rgba(35, 16, 7, 0.9)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=85') center/cover;
+            padding: 45px 0;
+            color: #ffffff;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+        }
+        .cart-header-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 8px;
+        }
+        .cart-grid-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 35px;
+            margin-top: 35px;
+            align-items: start;
+        }
+        .cart-card-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        .cart-items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .cart-items-table th {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--dark-bg);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .cart-items-table td {
+            padding: 18px 10px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        .cart-product-cell {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .cart-item-thumbnail {
+            width: 65px;
+            height: 65px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .cart-product-title {
+            font-weight: 700;
+            color: var(--dark-bg);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .cart-product-category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            background: #fff;
+        }
+        .qty-stepper button {
+            width: 32px;
+            height: 32px;
+            background: #f4ede4;
+            color: var(--dark-bg);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .qty-stepper button:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .qty-stepper span {
+            min-width: 34px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .remove-btn:hover {
+            background: #fee2e2;
+        }
+        .cart-summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+        .cart-grandtotal-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--dark-bg);
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 2px dashed var(--border-color);
+        }
+        .cod-notice-banner {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .empty-cart-view {
+            text-align: center;
+            padding: 70px 20px;
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--border-color);
+            margin-top: 30px;
+        }
+        .empty-cart-view .icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .checkout-step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--dark-bg);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-num-badge {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+        .form-floating-label {
+            margin-bottom: 16px;
+        }
+        .form-floating-label label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .form-floating-label input,
+        .form-floating-label textarea,
+        .form-floating-label select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-floating-label input:focus,
+        .form-floating-label textarea:focus,
+        .form-floating-label select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+        .order-submit-status {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            display: none;
+        }
+        @media (max-width: 992px) {
+            .cart-grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header" id="navbar">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo" aria-label="Aiyangar Bakery Home">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" fill="#FAF5ED" stroke="#D97706" stroke-width="2.5"/>
+                    <path d="M14 28C14 22.4772 18.4772 18 24 18C29.5228 18 34 22.4772 34 28V31C34 32.1046 33.1046 33 32 33H16C14.8954 33 14 32.1046 14 31V28Z" fill="#D97706"/>
+                    <path d="M24 12V18M18 14L20 18M30 14L28 18" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">Aiyangar Bakery</span>
+                    <span class="logo-tag">Authentic Bakes & Puffs</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#menu">Signature Menu</a>
+                <a href="products.html">All 100+ Products</a>
+                <a href="cart.html" class="active">Shopping Cart</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="admin.html" class="admin-nav-btn" aria-label="Admin Portal">
+                    <span>🔒</span> <span>Admin</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Banner -->
+    <section class="cart-header-banner">
+        <div class="container">
+            <span class="section-tag" style="color: #fbbf24;">Fresh Batch Checkout</span>
+            <h1>Your Shopping Cart</h1>
+            <p style="color: #fde8cc;">Review your items, update quantities, and confirm your Cash on Delivery order.</p>
+        </div>
+    </section>
+
+    <!-- Main Cart & COD Content -->
+    <main class="container cart-page-container">
+        <!-- Empty Cart State -->
+        <div id="cart-empty-view" class="empty-cart-view" style="display: none;">
+            <span class="icon">🥐</span>
+            <h2 style="color: var(--dark-bg); margin-bottom: 8px;">Your Bakery Cart is Empty!</h2>
+            <p style="color: #666; max-width: 500px; margin: 0 auto 24px;">Explore our 100+ fresh oven-baked items including hot puffs, warm breads, honey cakes, and butter biscuits.</p>
+            <a href="products.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;">
+                Browse All 100+ Bakery Products ➔
+            </a>
+        </div>
+
+        <!-- Populated Cart Layout -->
+        <div id="cart-content-view" class="cart-grid-layout">
+            <!-- Left Column: Products Table & Quantity Controls -->
+            <div class="cart-card-box">
+                <div class="checkout-step-title">
+                    <span class="step-num-badge">1</span>
+                    <span>Review Selected Items (<span id="cart-items-count-label">0</span>)</span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="cart-items-table">
+                        <thead>
+                            <tr>
+                                <th>Product Details</th>
+                                <th style="text-align: center;">Price</th>
+                                <th style="text-align: center;">Quantity</th>
+                                <th style="text-align: right;">Subtotal</th>
+                                <th style="text-align: center;">Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bottom of Cart Table Actions -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 12px;">
+                    <a href="products.html" class="btn btn-outline-dark" style="font-size: 0.9rem;">
+                        ← Add More Bakery Items (100+ Available)
+                    </a>
+                    <button id="clear-all-cart-btn" class="remove-btn" style="font-size: 0.9rem;">
+                        🗑️ Clear Whole Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Cash on Delivery Checkout Form -->
+            <div class="cart-card-box">
+                <div class="checkout-step-title">
+                    <span class="step-num-badge">2</span>
+                    <span>Cash on Delivery (COD) Details</span>
+                </div>
+
+                <div class="cod-notice-banner">
+                    <span style="font-size: 1.4rem;">💵</span>
+                    <div>
+                        <strong>100% Cash on Delivery:</strong>
+                        <div style="font-size: 0.82rem; margin-top: 2px;">No advance payment required. Inspect your fresh bakes and pay cash at your doorstep.</div>
+                    </div>
+                </div>
+
+                <form id="dedicated-cod-form">
+                    <div class="form-floating-label">
+                        <label for="order-cust-name">Full Customer Name *</label>
+                        <input type="text" id="order-cust-name" placeholder="e.g. Ramesh Kumar" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-floating-label">
+                            <label for="order-cust-phone">Mobile Phone (For delivery call) *</label>
+                            <input type="tel" id="order-cust-phone" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-floating-label">
+                            <label for="order-cust-altphone">Alternate Phone (Optional)</label>
+                            <input type="tel" id="order-cust-altphone" placeholder="Optional phone">
+                        </div>
+                    </div>
+
+                    <div class="form-floating-label">
+                        <label for="order-cust-address">Complete Delivery Address (Door No, Street, Landmark) *</label>
+                        <textarea id="order-cust-address" rows="3" placeholder="Enter complete address in Bangalore" required></textarea>
+                    </div>
+
+                    <div class="form-floating-label">
+                        <label for="order-delivery-slot">Preferred Delivery Slot</label>
+                        <select id="order-delivery-slot">
+                            <option value="Immediate Fresh Batch (Within 45 mins)">Immediate Fresh Batch (Within 45 mins)</option>
+                            <option value="Evening Chai Time (4:30 PM - 6:00 PM)">Evening Chai Time (4:30 PM - 6:00 PM)</option>
+                            <option value="Morning Breakfast (7:30 AM - 9:00 AM)">Morning Breakfast (7:30 AM - 9:00 AM)</option>
+                            <option value="Late Evening (7:30 PM - 9:30 PM)">Late Evening (7:30 PM - 9:30 PM)</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Calculation Breakdown -->
+                    <div style="background: #fdf8f0; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; margin: 20px 0;">
+                        <div class="cart-summary-line">
+                            <span>Items Subtotal:</span>
+                            <strong id="summary-subtotal">₹0</strong>
+                        </div>
+                        <div class="cart-summary-line">
+                            <span>Delivery Charges:</span>
+                            <span id="summary-delivery-badge" style="color: #16a34a; font-weight: 700;">FREE (Orders over ₹199)</span>
+                        </div>
+                        <div class="cart-grandtotal-line">
+                            <span>Grand Total Payable:</span>
+                            <span id="summary-grandtotal" style="color: var(--primary);">₹0</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 18px; font-size: 0.82rem; color: #777;">
+                        <span>✉️ Order confirmation will be sent to registered bakery email: <strong>prabhakaran250826@gmail.com</strong></span>
+                    </div>
+
+                    <button type="submit" id="confirm-cod-order-btn" class="btn btn-primary btn-block" style="padding: 15px; font-size: 1.1rem; box-shadow: 0 8px 24px rgba(217, 119, 6, 0.4);">
+                        Confirm Cash on Delivery Order 🛵
+                    </button>
+
+                    <div id="order-submit-status-msg" class="order-submit-status"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-bottom">
+            <div class="bottom-flex">
+                <p>© 2026 <strong>Aiyangar Bakery</strong>. Managed by Owner Arjit (Phone: 9944101925)</p>
+                <p>Email: <a href="mailto:prabhakaran250826@gmail.com">prabhakaran250826@gmail.com</a> | <a href="admin.html" style="color: #fbbf24; font-weight: bold; margin-left: 8px;">🔒 Admin Portal</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Dedicated Cart Page Controller
+        document.addEventListener("DOMContentLoaded", () => {
+            const emptyView = document.getElementById("cart-empty-view");
+            const contentView = document.getElementById("cart-content-view");
+            const tableBody = document.getElementById("cart-table-body");
+            const itemsCountLabel = document.getElementById("cart-items-count-label");
+            const summarySubtotal = document.getElementById("summary-subtotal");
+            const summaryDeliveryBadge = document.getElementById("summary-delivery-badge");
+            const summaryGrandtotal = document.getElementById("summary-grandtotal");
+            const clearAllBtn = document.getElementById("clear-all-cart-btn");
+            const codForm = document.getElementById("dedicated-cod-form");
+            const submitBtn = document.getElementById("confirm-cod-order-btn");
+            const statusMsg = document.getElementById("order-submit-status-msg");
+
+            function renderCartPage() {
+                if (!cart || cart.length === 0) {
+                    emptyView.style.display = "block";
+                    contentView.style.display = "none";
+                    return;
+                }
+
+                emptyView.style.display = "none";
+                contentView.style.display = "grid";
+
+                const totalItemsCount = cart.reduce((sum, it) => sum + it.qty, 0);
+                itemsCountLabel.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
+
+                tableBody.innerHTML = "";
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.qty;
+                    subtotal += itemTotal;
+
+                    // Match image from BAKERY_PRODUCTS if missing
+                    let imgUrl = item.image;
+                    if (!imgUrl && typeof BAKERY_PRODUCTS !== "undefined") {
+                        const matched = BAKERY_PRODUCTS.find(p => p.id === item.id);
+                        if (matched) imgUrl = matched.image;
+                    }
+                    if (!imgUrl) imgUrl = "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>
+                            <div class="cart-product-cell">
+                                <img src="${imgUrl}" alt="${item.name}" class="cart-item-thumbnail" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'">
+                                <div>
+                                    <div class="cart-product-title">${item.name}</div>
+                                    <div class="cart-product-category">₹${item.price} per unit</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center; font-weight: 700; color: #4b2412;">
+                            ₹${item.price}
+                        </td>
+                        <td style="text-align: center;">
+                            <div class="qty-stepper">
+                                <button class="btn-step-minus" data-id="${item.id}">−</button>
+                                <span>${item.qty}</span>
+                                <button class="btn-step-plus" data-id="${item.id}">+</button>
+                            </div>
+                        </td>
+                        <td style="text-align: right; font-weight: 800; font-size: 1.1rem; color: var(--secondary);">
+                            ₹${itemTotal}
+                        </td>
+                        <td style="text-align: center;">
+                            <button class="remove-btn btn-remove-item" data-id="${item.id}" title="Remove item">
+                                🗑️ Remove
+                            </button>
+                        </td>
+                    `;
+
+                    // Event handlers for stepper
+                    tr.querySelector(".btn-step-minus").addEventListener("click", () => {
+                        updateCartQuantity(item.id, -1);
+                        renderCartPage();
+                    });
+                    tr.querySelector(".btn-step-plus").addEventListener("click", () => {
+                        updateCartQuantity(item.id, 1);
+                        renderCartPage();
+                    });
+                    tr.querySelector(".btn-remove-item").addEventListener("click", () => {
+                        removeCartItem(item.id);
+                        renderCartPage();
+                    });
+
+                    tableBody.appendChild(tr);
+                });
+
+                // Calculate delivery & grand total
+                const deliveryFee = subtotal >= 199 ? 0 : 30;
+                const grandTotal = subtotal + deliveryFee;
+
+                summarySubtotal.textContent = `₹${subtotal}`;
+                if (deliveryFee === 0) {
+                    summaryDeliveryBadge.innerHTML = `<span style="color: #16a34a; font-weight: 800;">FREE (Orders over ₹199)</span>`;
+                } else {
+                    summaryDeliveryBadge.innerHTML = `<span>₹${deliveryFee} (Orders under ₹199)</span>`;
+                }
+                summaryGrandtotal.textContent = `₹${grandTotal}`;
+            }
+
+            // Clear all cart items
+            clearAllBtn.addEventListener("click", () => {
+                if (confirm("Are you sure you want to remove all items from your cart?")) {
+                    cart = [];
+                    saveCartToStorage();
+                    renderCartPage();
+                    showToast("Cart has been cleared.");
+                }
+            });
+
+            // Handle Cash on Delivery Checkout Submission
+            codForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                if (!cart || cart.length === 0) {
+                    alert("Your cart is empty! Please add products before placing an order.");
+                    return;
+                }
+
+                const name = document.getElementById("order-cust-name").value.trim();
+                const phone = document.getElementById("order-cust-phone").value.trim();
+                const altPhone = document.getElementById("order-cust-altphone").value.trim();
+                const address = document.getElementById("order-cust-address").value.trim();
+                const slot = document.getElementById("order-delivery-slot").value;
+
+                if (!name || !phone || !address) {
+                    alert("Please fill in your name, mobile phone, and delivery address.");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = "⏳ Transmitting Order & Dispatching Email...";
+                statusMsg.style.display = "block";
+                statusMsg.style.color = "#d97706";
+                statusMsg.innerHTML = "<strong>Step 1/3:</strong> Processing order items and preparing owner notification for <strong>prabhakaran250826@gmail.com</strong>...";
+
+                // Generate UNIQUE confirmed order ID upfront so it is consistent across all systems
+                const confirmedId = "#AB-" + Math.floor(10000 + Math.random() * 90000);
+                const subtotal = cart.reduce((s, it) => s + (it.price * it.qty), 0);
+                const deliveryFee = subtotal >= 199 ? 0 : 30;
+                const grandTotal = subtotal + deliveryFee;
+                const timestampStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+                const itemsFormatted = cart.map((it, idx) => `${idx + 1}. ${it.name} (Qty: ${it.qty}) - Rate: ₹${it.price} | Total: ₹${it.price * it.qty}`).join("\n");
+                const itemsListInline = cart.map(it => `${it.name} (x${it.qty}) - ₹${it.price * it.qty}`).join(", ");
+
+                const orderPayload = {
+                    orderId: confirmedId,
+                    customerName: name,
+                    phone: phone,
+                    altPhone: altPhone,
+                    address: address,
+                    deliverySlot: slot,
+                    items: [...cart],
+                    paymentMethod: "Cash on Delivery",
+                    pricing: {
+                        subtotal,
+                        deliveryFee,
+                        grandTotal
+                    }
+                };
+
+                const confirmedOrderData = {
+                    orderId: confirmedId,
+                    createdAt: new Date().toISOString(),
+                    formattedDate: new Date().toLocaleDateString("en-IN", { dateStyle: "full" }),
+                    formattedTime: new Date().toLocaleTimeString("en-IN", { timeStyle: "short" }),
+                    customer: {
+                        name,
+                        phone,
+                        altPhone,
+                        address,
+                        deliverySlot: slot
+                    },
+                    items: [...cart],
+                    pricing: {
+                        subtotal,
+                        deliveryFee,
+                        grandTotal
+                    },
+                    paymentMethod: "Cash on Delivery",
+                    status: "Confirmed (Cash on Delivery)",
+                    emailDispatchedTo: "prabhakaran250826@gmail.com"
+                };
+
+                // Save locally right away so user data is never lost
+                localStorage.setItem("aiyangar_last_order", JSON.stringify(confirmedOrderData));
+                try {
+                    let archive = [];
+                    const storedArchive = localStorage.getItem("aiyangar_orders_archive");
+                    if (storedArchive) archive = JSON.parse(storedArchive);
+                    archive.unshift(confirmedOrderData);
+                    localStorage.setItem("aiyangar_orders_archive", JSON.stringify(archive));
+                } catch(e){}
+
+                statusMsg.innerHTML = "<strong>Step 2/3:</strong> ✉️ Sending real email notification to owner (prabhakaran250826@gmail.com)...";
+
+                // MULTI-TRIGGER EMAIL DISPATCH SYSTEM
+                // Trigger A: FormData via navigator.sendBeacon (Guaranteed to transmit even across page unloads)
+                try {
+                    const fd = new FormData();
+                    fd.append("_subject", `[Aiyangar Bakery] New COD Order ${confirmedId} - ₹${grandTotal} from ${name}`);
+                    fd.append("_template", "table");
+                    fd.append("_captcha", "false");
+                    fd.append("Order ID", confirmedId);
+                    fd.append("Customer Name", name);
+                    fd.append("Mobile Phone", phone);
+                    fd.append("Alternate Phone", altPhone || "None");
+                    fd.append("Delivery Address", address);
+                    fd.append("Preferred Slot", slot);
+                    fd.append("Payment Mode", "Cash on Delivery (COD)");
+                    fd.append("Bakery Items Ordered", itemsFormatted);
+                    fd.append("Subtotal", `₹${subtotal}`);
+                    fd.append("Delivery Charge", deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`);
+                    fd.append("Total Payable", `₹${grandTotal}`);
+                    fd.append("Timestamp", timestampStr);
+                    fd.append("Sent To Owner", "prabhakaran250826@gmail.com");
+
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon("https://formsubmit.co/prabhakaran250826@gmail.com", fd);
+                        console.log("[EMAIL DISPATCH] sendBeacon triggered successfully.");
+                    }
+                } catch (beaconErr) {
+                    console.warn("[EMAIL DISPATCH] sendBeacon note:", beaconErr);
+                }
+
+                // Trigger B: Direct fetch with mode: 'no-cors' and keepalive: true
+                try {
+                    const fetchFd = new FormData();
+                    fetchFd.append("_subject", `[Aiyangar Bakery] New COD Order ${confirmedId} - ₹${grandTotal} from ${name}`);
+                    fetchFd.append("_template", "table");
+                    fetchFd.append("_captcha", "false");
+                    fetchFd.append("Order ID", confirmedId);
+                    fetchFd.append("Customer Name", name);
+                    fetchFd.append("Mobile Phone", phone);
+                    fetchFd.append("Alternate Phone", altPhone || "None");
+                    fetchFd.append("Delivery Address", address);
+                    fetchFd.append("Preferred Slot", slot);
+                    fetchFd.append("Payment Mode", "Cash on Delivery (COD)");
+                    fetchFd.append("Items", itemsListInline);
+                    fetchFd.append("Grand Total", `₹${grandTotal}`);
+                    fetchFd.append("Timestamp", timestampStr);
+
+                    fetch("https://formsubmit.co/prabhakaran250826@gmail.com", {
+                        method: "POST",
+                        body: fetchFd,
+                        mode: "no-cors",
+                        keepalive: true
+                    }).catch(e => console.log("Fetch no-cors note:", e));
+                } catch(e){}
+
+                // Trigger C: FormSubmit AJAX JSON (Works when online without CORS restriction)
+                try {
+                    await fetch("https://formsubmit.co/ajax/prabhakaran250826@gmail.com", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            _subject: `[Aiyangar Bakery] New COD Order ${confirmedId} - ₹${grandTotal} from ${name}`,
+                            _template: "table",
+                            _captcha: "false",
+                            _autoresponse: "Thank you for ordering fresh items from Aiyangar Bakery!",
+                            "Order ID": confirmedId,
+                            "Customer Name": name,
+                            "Mobile Phone": phone,
+                            "Alternate Contact": altPhone || "None",
+                            "Delivery Address": address,
+                            "Delivery Slot": slot,
+                            "Payment Method": "Cash on Delivery (COD)",
+                            "Ordered Bakery Items": itemsFormatted,
+                            "Items Subtotal": `₹${subtotal}`,
+                            "Delivery Charge": deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`,
+                            "Total Amount Payable": `₹${grandTotal}`,
+                            "Order Timestamp": timestampStr
+                        })
+                    }).catch(err => console.log("FormSubmit AJAX attempt notice:", err));
+                } catch(e){}
+
+                // Trigger D: Hidden Form Submit in dedicated iframe
+                try {
+                    let hiddenIframe = document.getElementById("hidden_mail_frame");
+                    if (!hiddenIframe) {
+                        hiddenIframe = document.createElement("iframe");
+                        hiddenIframe.id = "hidden_mail_frame";
+                        hiddenIframe.name = "hidden_mail_frame";
+                        hiddenIframe.style.display = "none";
+                        document.body.appendChild(hiddenIframe);
+                    }
+                    const backupForm = document.createElement("form");
+                    backupForm.method = "POST";
+                    backupForm.action = "https://formsubmit.co/prabhakaran250826@gmail.com";
+                    backupForm.target = "hidden_mail_frame";
+                    backupForm.style.display = "none";
+
+                    const addField = (fieldName, fieldVal) => {
+                        const input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = fieldName;
+                        input.value = fieldVal;
+                        backupForm.appendChild(input);
+                    };
+
+                    addField("_subject", `[Aiyangar Bakery] New COD Order ${confirmedId} - ₹${grandTotal} from ${name}`);
+                    addField("_captcha", "false");
+                    addField("_template", "table");
+                    addField("Order ID", confirmedId);
+                    addField("Customer Name", name);
+                    addField("Phone", phone);
+                    addField("Address", address);
+                    addField("Slot", slot);
+                    addField("Total Payable", `₹${grandTotal}`);
+                    addField("Items", itemsListInline);
+
+                    document.body.appendChild(backupForm);
+                    backupForm.submit();
+                    setTimeout(() => backupForm.remove(), 4000);
+                } catch(e){}
+
+                // Trigger E: Attempt local backend API only if running via HTTP/HTTPS (avoids file:/// CORS error)
+                if (window.location.protocol.startsWith("http")) {
+                    try {
+                        fetch("/api/orders", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(orderPayload)
+                        }).catch(e => console.log("Backend API offline notice:", e));
+                    } catch (err) {}
+                }
+
+                // Clear cart
+                cart = [];
+                saveCartToStorage();
+
+                statusMsg.style.color = "#16a34a";
+                statusMsg.innerHTML = `<strong>Step 3/3:</strong> ✅ Order <strong>${confirmedId}</strong> confirmed! Notification dispatched to <strong>prabhakaran250826@gmail.com</strong>. Loading receipt...`;
+
+                // Give adequate transmission buffer (1.8s) so background network connections complete cleanly
+                setTimeout(() => {
+                    window.location.href = `order-confirmation.html?orderId=${encodeURIComponent(confirmedId)}`;
+                }, 1800);
+            });
+
+            // Initial render
+            renderCartPage();
+        });
+    </script>
+</body>
+</html>

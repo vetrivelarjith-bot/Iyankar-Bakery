@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiyangar Bakery | Fresh Bakes & Traditional Flavors</title>
+    <meta name="description" content="Welcome to Aiyangar Bakery - Authentic traditional South Indian bakery. Delicious veg puffs, honey cake, butter biscuits, and freshly baked breads. Owner: Arjit.">
+    <!-- Google Fonts for artisanal bakery typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==============================================
+         5-SECOND INTRO VIDEO SHOWCASE OVERLAY
+         ============================================== -->
+    <div id="intro-overlay" class="intro-overlay">
+        <!-- Video Layer with updated authentic bakery video & dynamic Canvas fallback -->
+        <div class="video-wrapper">
+            <video id="intro-video" class="intro-bg-video" autoplay muted playsinline loop poster="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-baker-kneading-dough-41484-large.mp4" type="video/mp4">
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            </video>
+            <!-- Canvas dynamic bakery showcase in case browser blocks video or offline -->
+            <canvas id="intro-canvas" class="intro-canvas-fallback"></canvas>
+            <div class="video-tint"></div>
+        </div>
+
+        <!-- Intro Content & Bakery Items Showcase -->
+        <div class="intro-content">
+            <div class="intro-badge">✨ Fresh Morning Bake Showcase</div>
+            <h1 class="intro-title">Aiyangar Bakery</h1>
+            <p class="intro-subtitle">Five seconds to pure happiness — Fresh puffs, artisanal breads & rich cakes</p>
+
+            <!-- Bakery Items Showcase Reel -->
+            <div class="showcase-carousel" id="showcase-carousel">
+                <div class="showcase-item active" data-index="0">
+                    <span class="item-emoji">🥐</span>
+                    <div class="item-text">
+                        <strong>Signature Veg & Egg Puffs</strong>
+                        <span>Flaky, golden & spiced to perfection</span>
+                    </div>
+                </div>
+                <div class="showcase-item" data-index="1">
+                    <span class="item-emoji">🍞</span>
+                    <div class="item-text">
+                        <strong>Warm Milk & Wheat Breads</strong>
+                        <span>Wood-fired softness baked at 5:00 AM</span>
+                    </div>
+                </div>
+                <div class="showcase-item" data-index="2">
+                    <span class="item-emoji">🍰</span>
+                    <div class="item-text">
+                        <strong>Traditional Honey & Plum Cakes</strong>
+                        <span>Melt-in-mouth heritage recipe</span>
+                    </div>
+                </div>
+                <div class="showcase-item" data-index="3">
+                    <span class="item-emoji">🍪</span>
+                    <div class="item-text">
+                        <strong>Butter & Khara Biscuits</strong>
+                        <span>The iconic chai companion</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email & Direct Contact Banner inside Intro with updated details -->
+            <div class="intro-contact-pill">
+                <span>✉️ Direct Inquiries: <a href="mailto:prabhakaran250826@gmail.com" class="intro-email-link">prabhakaran250826@gmail.com</a></span>
+                <span class="pill-divider">•</span>
+                <span>📞 Order Desk: <a href="tel:9944101925" class="intro-phone-link">+91 9944101925</a></span>
+            </div>
+
+            <!-- 5-Second Timer Bar & Skip Action -->
+            <div class="intro-bottom-bar">
+                <div class="timer-box">
+                    <div class="countdown-circle">
+                        <span id="countdown-number">5</span>s
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="intro-progress-bar"></div>
+                    </div>
+                </div>
+                <button id="skip-intro-btn" class="skip-btn" title="Skip directly to Home Page">
+                    Enter Bakery ⏩
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         WEBSITE HEADER & NAVIGATION (ABOUT ARJITH REMOVED)
+         ============================================== -->
+    <header class="main-header" id="navbar">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-logo" aria-label="Aiyangar Bakery Home">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" fill="#FAF5ED" stroke="#D97706" stroke-width="2.5"/>
+                    <path d="M14 28C14 22.4772 18.4772 18 24 18C29.5228 18 34 22.4772 34 28V31C34 32.1046 33.1046 33 32 33H16C14.8954 33 14 32.1046 14 31V28Z" fill="#D97706"/>
+                    <path d="M24 12V18M18 14L20 18M30 14L28 18" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="20" cy="26" r="1.5" fill="#FFF"/>
+                    <circle cx="28" cy="26" r="1.5" fill="#FFF"/>
+                    <circle cx="24" cy="24" r="1.5" fill="#FFF"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">Aiyangar Bakery</span>
+                    <span class="logo-tag">Authentic Bakes & Puffs</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="#menu">Our Menu</a>
+                <a href="products.html">All 100+ Products</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="#contact">Contact</a>
+                <button id="replay-intro-btn" class="nav-btn-outline" title="Replay 5-second intro video">
+                    🎬 Replay Intro
+                </button>
+            </nav>
+
+            <!-- Right Controls: Admin Page Portal & Mobile Toggle -->
+            <div class="header-actions">
+                <a href="admin.html" class="admin-nav-btn" aria-label="Admin Portal">
+                    <span>🔒</span> <span>Admin</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+         HERO SECTION: LANDING ON 'Aiyangar Bakery' IN BOLD OVER BAKERY BACKGROUND PHOTO
+         ============================================== -->
+    <section class="hero-section" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge-tag">
+                <span class="flame-icon">🔥</span> Fresh Out of the Oven Since 1988
+            </div>
+
+            <!-- Bold Aiyangar Bakery Name over bakery background photo -->
+            <h1 class="hero-brand-name">
+                <strong class="highlight-bold">Aiyangar Bakery</strong>
+            </h1>
+
+            <p class="hero-subtext">
+                Crispy hot puffs, sweet coconut cream buns, melt-in-mouth butter biscuits, and traditional cakes hand-crafted daily with pure ingredients. Over <strong>100+ fresh items</strong> ready for doorstep delivery.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#menu" class="btn btn-primary">
+                    <span>Explore Fresh Menu</span> 🥐
+                </a>
+                <a href="products.html" class="btn btn-secondary">
+                    <span>Browse 100+ Products</span> 📦
+                </a>
+                <a href="cart.html" class="btn btn-outline">
+                    <span>Order via COD (Cart)</span> 🛵
+                </a>
+                <a href="tel:9944101925" class="btn btn-outline">
+                    <span>Call: 9944101925</span> 📞
+                </a>
+            </div>
+
+            <!-- Quick Trust Badges -->
+            <div class="hero-features">
+                <div class="feature-item">
+                    <span class="feat-icon">🥖</span>
+                    <div>
+                        <strong>100% Fresh Daily</strong>
+                        <small>Baked at 5 AM & 3 PM</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feat-icon">💵</span>
+                    <div>
+                        <strong>Cash on Delivery</strong>
+                        <small>Pay at your doorstep</small>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feat-icon">📞</span>
+                    <div>
+                        <strong>Direct Support Line</strong>
+                        <small>Call: 9944101925</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         MENU & PRODUCTS PREVIEW SECTION
+         ============================================== -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Daily Specialties</span>
+                <h2 class="section-title">Fresh From Our Ovens</h2>
+                <p class="section-desc">Handcrafted with pure ghee, authentic spices, and age-old baking secrets.</p>
+            </div>
+
+            <!-- Search and Filter Controls -->
+            <div class="menu-controls">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search puffs, cakes, biscuits, breads...">
+                    <button id="clear-search-btn" class="clear-search" style="display: none;">✕</button>
+                </div>
+
+                <div class="category-pills" id="category-pills">
+                    <button class="pill active" data-category="all">All Items</button>
+                    <button class="pill" data-category="Puffs & Snacks">Hot Puffs</button>
+                    <button class="pill" data-category="Breads & Buns">Breads & Buns</button>
+                    <button class="pill" data-category="Biscuits & Cookies">Biscuits</button>
+                    <button class="pill" data-category="Cakes & Pastries">Cakes</button>
+                </div>
+            </div>
+
+            <!-- Products Grid Container -->
+            <div class="products-grid" id="products-grid">
+                <!-- Dynamically loaded via script.js -->
+            </div>
+
+            <div class="view-all-container">
+                <a href="products.html" class="btn btn-outline-dark">
+                    Browse All 100+ Bakery Items & Multi-Select ➔
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         CONTACT INFORMATION SECTION (OWNER ARJIT, PHONE: 9944101925, EMAIL: prabhakaran250826@gmail.com)
+         ============================================== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Direct Contact</span>
+                <h2 class="section-title">Visit Us or Get in Touch</h2>
+                <p class="section-desc">We are always delighted to hear from you for hot puffs, fresh breads, and party catering.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Details Cards -->
+                <div class="contact-cards">
+                    <!-- Owner Card -->
+                    <div class="info-card">
+                        <div class="info-icon">👨‍🍳</div>
+                        <div class="info-details">
+                            <span class="info-label">Bakery Owner</span>
+                            <h3 class="info-value">Arjit</h3>
+                            <p class="info-desc">Master Baker & Proprietor, Aiyangar Bakery</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number Card (Updated to 9944101925) -->
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <div class="info-details">
+                            <span class="info-label">Direct Phone & WhatsApp</span>
+                            <h3 class="info-value">
+                                <a href="tel:9944101925" class="contact-link">9944101925</a>
+                            </h3>
+                            <p class="info-desc">Available 6:00 AM - 10:30 PM for orders & party catering</p>
+                            <a href="https://wa.me/919944101925?text=Hi%20Arjit,%20I%20would%20like%20to%20order%20from%20Aiyangar%20Bakery" target="_blank" rel="noopener" class="whatsapp-btn">
+                                💬 Chat on WhatsApp (9944101925)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Valid Email Address Card (Updated to prabhakaran250826@gmail.com) -->
+                    <div class="info-card">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-details">
+                            <span class="info-label">Valid Official Email</span>
+                            <h3 class="info-value">
+                                <a href="mailto:prabhakaran250826@gmail.com" class="contact-link email-highlight">
+                                    prabhakaran250826@gmail.com
+                                </a>
+                            </h3>
+                            <p class="info-desc">Send orders, bulk quotes, and feedback anytime.</p>
+                        </div>
+                    </div>
+
+                    <!-- Location & Timings Card -->
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <div class="info-details">
+                            <span class="info-label">Bakery Address & Timings</span>
+                            <h3 class="info-value">Aiyangar Bakery Store</h3>
+                            <p class="info-desc">#42, Temple Street Road, Near Circle, Bangalore, Karnataka - 560004</p>
+                            <div class="timing-badge">⏰ Open All 7 Days: 6:00 AM – 10:30 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Message Form -->
+                <div class="contact-form-wrapper">
+                    <h3>Send a Quick Note</h3>
+                    <p>Have an inquiry for bulk snack boxes, party cakes, or daily supply?</p>
+                    <form id="contact-form" class="styled-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Full Name *</label>
+                            <input type="text" id="contact-name" placeholder="e.g. Ramesh Kumar" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number *</label>
+                                <input type="tel" id="contact-phone" placeholder="e.g. 9944101925" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" placeholder="e.g. yourname@gmail.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject">Topic / Occasion</label>
+                            <select id="contact-subject">
+                                <option value="Party / Bulk Order">Party / Bulk Snack Box Order</option>
+                                <option value="Custom Birthday Cake">Custom Birthday Cake</option>
+                                <option value="Cash on Delivery Query">Cash on Delivery Inquiry</option>
+                                <option value="General Inquiry">General Bakery Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Your Message</label>
+                            <textarea id="contact-message" rows="4" placeholder="Tell us how many puffs, cakes, or which items you'd like..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Send Message ✉️
+                        </button>
+                        <p id="form-status" class="form-status-msg"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         SLIDE-OUT SHOPPING CART & CASH ON DELIVERY (COD) CHECKOUT
+         ============================================== -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <span class="icon">🛒</span>
+                <h3>Your Bakery Cart</h3>
+            </div>
+            <button id="close-cart-btn" class="close-drawer-btn" aria-label="Close cart">✕</button>
+        </div>
+
+        <div class="drawer-body" id="cart-items-container">
+            <!-- Items rendered dynamically via script.js -->
+            <div class="empty-cart-state">
+                <span class="empty-icon">🥐</span>
+                <p>Your bakery cart is hungry!</p>
+                <button onclick="document.getElementById('close-cart-btn').click(); document.getElementById('menu').scrollIntoView({behavior:'smooth'});" class="btn btn-secondary">
+                    Add Warm Puffs & Breads
+                </button>
+            </div>
+        </div>
+
+        <div class="drawer-footer" id="cart-drawer-footer">
+            <div class="order-summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal" class="summary-val">₹0</span>
+            </div>
+            <div class="order-summary-row">
+                <span>Delivery:</span>
+                <span class="free-delivery-badge">FREE (Over ₹199)</span>
+            </div>
+            <div class="order-summary-row total-row">
+                <strong>Grand Total:</strong>
+                <strong id="cart-grandtotal" class="total-val">₹0</strong>
+            </div>
+
+            <div class="drawer-actions">
+                <button id="checkout-cod-btn" class="btn btn-primary btn-block">
+                    Proceed to Cash on Delivery (COD) 🛵
+                </button>
+                <a href="cart.html" class="btn btn-outline-dark btn-block" style="text-align: center; margin-top: 8px;">
+                    Open Full Cart Page
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <!-- ==============================================
+         CASH ON DELIVERY (COD) CHECKOUT MODAL
+         ============================================== -->
+    <div id="cod-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>💵 Cash on Delivery Checkout</h3>
+                <button id="close-modal-btn" class="close-modal-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="cod-banner">
+                    <span>🚚 <strong>Pay upon arrival</strong> — Zero advance payment required! Freshly prepared at Aiyangar Bakery.</span>
+                </div>
+
+                <form id="cod-checkout-form">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name *</label>
+                        <input type="text" id="cust-name" placeholder="Enter recipient name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cust-phone">Mobile Phone (For delivery call) *</label>
+                            <input type="tel" id="cust-phone" placeholder="10-digit number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-alt-phone">Alternate Contact (Optional)</label>
+                            <input type="tel" id="cust-alt-phone" placeholder="Alternate phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cust-address">Delivery Address (Door No, Street, Landmark) *</label>
+                        <textarea id="cust-address" rows="3" placeholder="Full address in Bangalore" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="delivery-slot">Preferred Delivery Slot</label>
+                            <select id="delivery-slot">
+                                <option value="Immediate Fresh Batch (Within 45 mins)">Immediate Fresh Batch (Within 45 mins)</option>
+                                <option value="Evening Chai Time (4:30 PM - 6:00 PM)">Evening Chai Time (4:30 PM - 6:00 PM)</option>
+                                <option value="Morning Breakfast (7:30 AM - 9:00 AM)">Morning Breakfast (7:30 AM - 9:00 AM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <input type="text" value="💵 Cash on Delivery (COD)" readonly class="readonly-input">
+                        </div>
+                    </div>
+
+                    <!-- Order preview -->
+                    <div class="cod-order-preview">
+                        <div class="preview-line">
+                            <span>Total Payable at Doorstep:</span>
+                            <span id="cod-modal-total" class="cod-total-amount">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block cod-submit-btn">
+                        Confirm Cash on Delivery Order 📦
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS CONFIRMATION MODAL -->
+    <div id="order-success-modal" class="modal-overlay">
+        <div class="modal-box text-center">
+            <div class="success-checkmark">✅</div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="order-id-tag">Order ID: <strong id="confirmed-order-id">#AB-84920</strong></p>
+            <div class="success-details-card">
+                <p>Thank you for choosing <strong>Aiyangar Bakery</strong>!</p>
+                <p>Owner <strong>Arjit</strong> and our baking staff have received your order. We are packing your fresh bakes now.</p>
+                <div class="highlight-info">
+                    <span>💵 <strong>Cash on Delivery:</strong> Please keep exact change ready.</span>
+                    <span>📞 <strong>Queries:</strong> Call directly at <strong>9944101925</strong>.</span>
+                    <span>✉️ <strong>Confirmation sent to:</strong> <strong id="confirmed-cust-name">Customer</strong></span>
+                </div>
+            </div>
+            <button id="finish-order-btn" class="btn btn-primary btn-block">
+                Back to Bakery Home
+            </button>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         FOOTER (ABOUT ARJITH REMOVED, UPDATED PHONE & EMAIL)
+         ============================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <span class="logo-title">Aiyangar Bakery</span>
+                </div>
+                <p>Pure authentic taste, crisp traditional puffs, fresh cream buns, and tea-time biscuits delivered fresh to your door.</p>
+                <div class="footer-contact-summary">
+                    <p>👨‍🍳 <strong>Proprietor:</strong> Arjit / Prabhakaran</p>
+                    <p>📞 <strong>Phone:</strong> <a href="tel:9944101925">9944101925</a></p>
+                    <p>✉️ <strong>Email:</strong> <a href="mailto:prabhakaran250826@gmail.com">prabhakaran250826@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#menu">Fresh Menu</a></li>
+                    <li><a href="products.html">All Products</a></li>
+                    <li><a href="cart.html">View Cart & COD</a></li>
+                    <li><a href="#contact">Contact Info</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Popular Bakes</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu">Crispy Veg Puffs (₹20)</a></li>
+                    <li><a href="#menu">Traditional Honey Cake (₹40)</a></li>
+                    <li><a href="#menu">Benne Butter Biscuits (₹70)</a></li>
+                    <li><a href="#menu">Sweet Coconut Cream Bun (₹25)</a></li>
+                    <li><a href="#menu">Spiced Potato Samosa (₹30)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Store Hours</h4>
+                <p>Monday - Sunday</p>
+                <p class="hours-tag">6:00 AM – 10:30 PM</p>
+                <p class="fresh-batch-note">Fresh hot puffs ready daily at 10:30 AM and 4:30 PM!</p>
+                <div class="payment-methods-badge">
+                    <span>💵 Cash on Delivery</span>
+                    <span>📱 UPI Accepted</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>© 2026 <strong>Aiyangar Bakery</strong>. All Rights Reserved. Owner: Arjit / Prabhakaran.</p>
+                <p>Contact: <a href="mailto:prabhakaran250826@gmail.com">prabhakaran250826@gmail.com</a> | <a href="tel:9944101925">9944101925</a> | <a href="admin.html" style="color:#fbbf24; font-weight: bold; margin-left: 8px;">🔒 Admin Portal</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Add-to-Cart -->
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- Script Files -->
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

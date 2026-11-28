@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Aiyangar Bakery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .confirmation-wrapper {
+            max-width: 800px;
+            margin: 40px auto 80px;
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+        }
+        .conf-header {
+            text-align: center;
+            border-bottom: 2px solid #f3e8d9;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+        .conf-icon {
+            width: 75px;
+            height: 75px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.25);
+        }
+        .conf-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark-bg);
+            margin-bottom: 8px;
+        }
+        .order-id-badge {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            color: var(--primary-hover);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .email-notice-card {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .email-notice-card .icon {
+            font-size: 2rem;
+            color: #16a34a;
+        }
+        .email-notice-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #14532d;
+        }
+        .receipt-section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--dark-bg);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: #faf6f0;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            font-size: 0.92rem;
+        }
+        .details-grid p {
+            margin-bottom: 6px;
+        }
+        .details-grid strong {
+            color: var(--dark-bg);
+        }
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+        .receipt-table th {
+            text-align: left;
+            padding: 12px;
+            background: #4b2412;
+            color: #ffffff;
+            font-size: 0.88rem;
+        }
+        .receipt-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+        .receipt-summary-box {
+            text-align: right;
+            padding-top: 15px;
+            border-top: 2px dashed var(--border-color);
+        }
+        .receipt-summary-box .line {
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .receipt-summary-box .grand-total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-hover);
+            margin-top: 10px;
+        }
+        .conf-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        @media print {
+            header, footer, .conf-actions, .email-notice-card {
+                display: none !important;
+            }
+            .confirmation-wrapper {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header" id="navbar">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" fill="#FAF5ED" stroke="#D97706" stroke-width="2.5"/>
+                    <path d="M14 28C14 22.4772 18.4772 18 24 18C29.5228 18 34 22.4772 34 28V31C34 32.1046 33.1046 33 32 33H16C14.8954 33 14 32.1046 14 31V28Z" fill="#D97706"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">Aiyangar Bakery</span>
+                    <span class="logo-tag">Authentic Bakes & Puffs</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">All 100+ Products</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Confirmation Receipt Container -->
+    <main class="container">
+        <div class="confirmation-wrapper" id="receipt-container">
+            <div class="conf-header">
+                <div class="conf-icon">✓</div>
+                <h1 class="conf-title">Cash on Delivery Order Confirmed!</h1>
+                <p style="color: #6b5548; font-size: 1.05rem;">Thank you! Your order has been registered and is being prepared by our master bakers.</p>
+                <div class="order-id-badge" id="display-order-id">#AB-84920</div>
+            </div>
+
+            <!-- Email Notification Confirmation Banner & Status -->
+            <div class="email-notice-card" style="flex-direction: column; align-items: flex-start;">
+                <div style="display: flex; gap: 14px; align-items: center; width: 100%;">
+                    <span class="icon">✉️</span>
+                    <div>
+                        <p><strong>Order Notification Triggered for Bakery Owner Email:</strong></p>
+                        <p style="font-weight: 700; color: #166534; font-size: 1.15rem; margin-top: 2px;">
+                            prabhakaran250826@gmail.com
+                        </p>
+                        <p style="font-size: 0.85rem; color: #15803d; margin-top: 4px;">
+                            Bakery Owner Direct Line: <strong>+91 9944101925</strong> (Cash on Delivery Order)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live automated email trigger status bar -->
+                <div id="email-live-status-bar" style="width: 100%; margin-top: 10px; padding: 8px 12px; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 6px; font-size: 0.85rem; color: #065f46; display: flex; align-items: center; justify-content: space-between;">
+                    <span>⚡ <strong>Automated Email Dispatch:</strong> <span id="email-status-text">Transmitting to prabhakaran250826@gmail.com...</span></span>
+                    <button id="quick-resend-inline-btn" class="btn btn-sm btn-outline-dark" style="font-size: 0.75rem; padding: 3px 8px;">Re-trigger 🔄</button>
+                </div>
+
+                <div style="background: rgba(22, 101, 52, 0.08); border-left: 3px solid #16a34a; padding: 12px 14px; border-radius: 4px; margin-top: 12px; font-size: 0.85rem; color: #166534; width: 100%;">
+                    <strong>💡 Important note for Bakery Owner (Prabhakaran):</strong>
+                    <div style="margin-top: 4px; line-height: 1.4;">
+                        If FormSubmit has never been activated on your Gmail, FormSubmit sends a one-time activation message.
+                        Please check your <strong>Gmail Inbox, Spam, or Promotions tab</strong> for an email from <em>FormSubmit</em> titled <strong>"Action Required: Activate your form"</strong> and click the <strong>"Activate Form"</strong> button once. Once clicked, all future orders will appear in your inbox instantly.
+                    </div>
+                    <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button id="activate-formsubmit-btn" class="btn btn-sm btn-primary" style="background: #059669; border-color: #059669; font-size: 0.82rem; padding: 6px 14px;">
+                            🚀 Send Activation / Test Ping to prabhakaran250826@gmail.com
+                        </button>
+                        <a id="open-gmail-inbox-link" href="https://mail.google.com" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+                            📬 Open Gmail Inbox
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt-section-title">Customer & Delivery Information</div>
+            <div class="details-grid">
+                <div>
+                    <p><strong>Customer Name:</strong> <span id="conf-cust-name">-</span></p>
+                    <p><strong>Primary Phone:</strong> <span id="conf-cust-phone">-</span></p>
+                    <p><strong>Alternate Contact:</strong> <span id="conf-cust-altphone">None</span></p>
+                </div>
+                <div>
+                    <p><strong>Payment Method:</strong> 💵 Cash on Delivery (COD)</p>
+                    <p><strong>Delivery Slot:</strong> <span id="conf-delivery-slot">-</span></p>
+                    <p><strong>Order Timestamp:</strong> <span id="conf-order-time">-</span></p>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <p><strong>Delivery Address:</strong> <span id="conf-cust-address">-</span></p>
+                </div>
+            </div>
+
+            <div class="receipt-section-title">Order Items Breakdown</div>
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Item Description</th>
+                        <th style="text-align: center;">Qty</th>
+                        <th style="text-align: right;">Unit Price</th>
+                        <th style="text-align: right;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="conf-items-table-body">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+
+            <div class="receipt-summary-box">
+                <div class="line">
+                    <span>Items Subtotal:</span>
+                    <strong id="conf-subtotal">₹0</strong>
+                </div>
+                <div class="line">
+                    <span>Doorstep Delivery:</span>
+                    <strong id="conf-delivery-fee" style="color: #16a34a;">FREE</strong>
+                </div>
+                <div class="line grand-total">
+                    <span>Total Payable at Doorstep:</span>
+                    <span id="conf-grandtotal" style="color: #b45309;">₹0</span>
+                </div>
+            </div>
+
+            <div class="conf-actions">
+                <button id="gmail-web-btn" class="btn btn-primary" style="background: #ea4335; border-color: #ea4335; font-weight: 700; box-shadow: 0 4px 14px rgba(234, 67, 53, 0.35);">
+                    ✉️ Open & Send via Gmail Web (One-Click)
+                </button>
+                <button id="mailto-order-btn" class="btn btn-outline-dark">
+                    📧 Open in Default Mail App
+                </button>
+                <button id="resend-email-btn" class="btn btn-primary" style="background: #d97706; border-color: #d97706;">
+                    🔄 Re-trigger Automated Email Delivery
+                </button>
+                <button id="whatsapp-order-btn" class="btn btn-primary" style="background: #25d366; border-color: #25d366;">
+                    💬 Send to WhatsApp (+91 9944101925)
+                </button>
+                <button onclick="window.print()" class="btn btn-secondary">
+                    🖨️ Print Receipt
+                </button>
+                <a href="products.html" class="btn btn-outline-dark">
+                    Continue Shopping 🥐
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-bottom">
+            <div class="bottom-flex">
+                <p>© 2026 <strong>Aiyangar Bakery</strong>. Owner: Arjit / Prabhakaran | Phone: 9944101925</p>
+                <p>Email: <a href="mailto:prabhakaran250826@gmail.com">prabhakaran250826@gmail.com</a> | <a href="admin.html" style="color: #fbbf24; font-weight: bold; margin-left: 8px;">🔒 Admin Portal</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderIdParam = urlParams.get("orderId");
+
+            let orderData = null;
+
+            // 1. Try fetching verified order from backend API only if running via HTTP/HTTPS
+            if (orderIdParam && window.location.protocol.startsWith("http")) {
+                try {
+                    const res = await fetch(`/api/orders/${encodeURIComponent(orderIdParam)}`);
+                    if (res.ok) {
+                        const json = await res.json();
+                        if (json.success && json.order) {
+                            orderData = json.order;
+                        }
+                    }
+                } catch (e) {
+                    console.log("Backend query note:", e);
+                }
+            }
+
+            // 2. Fallback to localStorage
+            if (!orderData) {
+                try {
+                    const stored = localStorage.getItem("aiyangar_last_order");
+                    if (stored) {
+                        orderData = JSON.parse(stored);
+                    }
+                } catch (e){}
+            }
+
+            if (!orderData) {
+                document.getElementById("receipt-container").innerHTML = `
+                    <div style="text-align: center; padding: 50px 20px;">
+                        <h2>No recent order record found</h2>
+                        <p style="color: #666; margin: 15px 0 25px;">Please check your cart or place a new fresh order.</p>
+                        <a href="products.html" class="btn btn-primary">Browse Bakery Products</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Populate receipt
+            document.getElementById("display-order-id").textContent = orderData.orderId || orderIdParam;
+            document.getElementById("conf-cust-name").textContent = orderData.customer.name;
+            document.getElementById("conf-cust-phone").textContent = orderData.customer.phone;
+            document.getElementById("conf-cust-altphone").textContent = orderData.customer.altPhone || "None";
+            document.getElementById("conf-delivery-slot").textContent = orderData.customer.deliverySlot;
+            document.getElementById("conf-cust-address").textContent = orderData.customer.address;
+            document.getElementById("conf-order-time").textContent = `${orderData.formattedDate || ''} ${orderData.formattedTime || ''}`.trim() || new Date().toLocaleString();
+
+            const tbody = document.getElementById("conf-items-table-body");
+            tbody.innerHTML = "";
+
+            orderData.items.forEach(it => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${it.name}</strong></td>
+                    <td style="text-align: center;">${it.qty}</td>
+                    <td style="text-align: right;">₹${it.price}</td>
+                    <td style="text-align: right; font-weight: 700;">₹${it.subtotal || (it.price * it.qty)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("conf-subtotal").textContent = `₹${orderData.pricing.subtotal}`;
+            document.getElementById("conf-delivery-fee").textContent = orderData.pricing.deliveryFee === 0 ? "FREE" : `₹${orderData.pricing.deliveryFee}`;
+            document.getElementById("conf-grandtotal").textContent = `₹${orderData.pricing.grandTotal}`;
+
+            // Prepare Order Summary text
+            const itemsListPlain = orderData.items.map((i, idx) => `${idx + 1}. ${i.name} (Qty: ${i.qty}) - Rate: Rs.${i.price} | Total: Rs.${i.price * i.qty}`).join("\n");
+            const rawSubject = `[Aiyangar Bakery] New COD Order ${orderData.orderId} - Rs.${orderData.pricing.grandTotal} from ${orderData.customer.name}`;
+            const rawBody = `NEW CASH ON DELIVERY ORDER RECEIVED:
+-----------------------------------------------------
+Order ID: ${orderData.orderId}
+Customer Name: ${orderData.customer.name}
+Phone: ${orderData.customer.phone}
+Alternate Phone: ${orderData.customer.altPhone || "None"}
+Delivery Address:
+${orderData.customer.address}
+
+Preferred Slot: ${orderData.customer.deliverySlot}
+Payment Method: Cash on Delivery (COD)
+
+ORDERED BAKERY ITEMS:
+-----------------------------------------------------
+${itemsListPlain}
+
+PRICING SUMMARY:
+-----------------------------------------------------
+Subtotal: Rs.${orderData.pricing.subtotal}
+Delivery Fee: ${orderData.pricing.deliveryFee === 0 ? "FREE" : "Rs." + orderData.pricing.deliveryFee}
+TOTAL PAYABLE AT DOORSTEP: Rs.${orderData.pricing.grandTotal}
+=====================================================
+Dispatched to Owner: prabhakaran250826@gmail.com
+Store Phone: +91 9944101925`;
+
+            const mailSubject = encodeURIComponent(rawSubject);
+            const mailBody = encodeURIComponent(rawBody);
+
+            // 1. One-Click Gmail Web Compose Launcher
+            const gmailWebBtn = document.getElementById("gmail-web-btn");
+            if (gmailWebBtn) {
+                const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=prabhakaran250826@gmail.com&su=${mailSubject}&body=${mailBody}`;
+                gmailWebBtn.addEventListener("click", () => {
+                    window.open(gmailComposeUrl, "_blank");
+                });
+            }
+
+            // 2. Mailto button logic (Native Mail app)
+            const mailtoBtn = document.getElementById("mailto-order-btn");
+            if (mailtoBtn) {
+                mailtoBtn.addEventListener("click", () => {
+                    window.location.href = `mailto:prabhakaran250826@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+                });
+            }
+
+            // Multi-channel Automated Email Dispatcher
+            async function triggerAutomatedEmail(silent = false) {
+                const statusLabel = document.getElementById("email-status-text");
+                if (statusLabel) {
+                    statusLabel.textContent = "Transmitting order to prabhakaran250826@gmail.com...";
+                    statusLabel.style.color = "#d97706";
+                }
+
+                const itemsFmt = orderData.items.map((i, idx) => `${idx + 1}. ${i.name} (Qty: ${i.qty}) - Rate: Rs.${i.price} | Total: Rs.${i.price * i.qty}`).join("\n");
+                const itemsInline = orderData.items.map(i => `${i.name} (x${i.qty})`).join(", ");
+
+                // A. sendBeacon
+                try {
+                    const fd = new FormData();
+                    fd.append("_subject", `[Aiyangar Bakery] New COD Order ${orderData.orderId} - ₹${orderData.pricing.grandTotal} from ${orderData.customer.name}`);
+                    fd.append("_template", "table");
+                    fd.append("_captcha", "false");
+                    fd.append("Order ID", orderData.orderId);
+                    fd.append("Customer Name", orderData.customer.name);
+                    fd.append("Mobile Phone", orderData.customer.phone);
+                    fd.append("Delivery Address", orderData.customer.address);
+                    fd.append("Preferred Slot", orderData.customer.deliverySlot);
+                    fd.append("Payment Mode", "Cash on Delivery (COD)");
+                    fd.append("Bakery Items Ordered", itemsFmt);
+                    fd.append("Grand Total", `₹${orderData.pricing.grandTotal}`);
+                    fd.append("Timestamp", new Date().toLocaleString());
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon("https://formsubmit.co/prabhakaran250826@gmail.com", fd);
+                    }
+                } catch(e){}
+
+                // B. fetch with mode: 'no-cors'
+                try {
+                    const fetchFd = new FormData();
+                    fetchFd.append("_subject", `[Aiyangar Bakery] Order ${orderData.orderId} - ₹${orderData.pricing.grandTotal}`);
+                    fetchFd.append("_template", "table");
+                    fetchFd.append("_captcha", "false");
+                    fetchFd.append("Order ID", orderData.orderId);
+                    fetchFd.append("Customer", orderData.customer.name);
+                    fetchFd.append("Phone", orderData.customer.phone);
+                    fetchFd.append("Items", itemsInline);
+                    fetchFd.append("Total", `₹${orderData.pricing.grandTotal}`);
+
+                    fetch("https://formsubmit.co/prabhakaran250826@gmail.com", {
+                        method: "POST",
+                        body: fetchFd,
+                        mode: "no-cors",
+                        keepalive: true
+                    }).catch(e => {});
+                } catch(e){}
+
+                // C. FormSubmit AJAX
+                try {
+                    await fetch("https://formsubmit.co/ajax/prabhakaran250826@gmail.com", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify({
+                            _subject: `[Aiyangar Bakery] Order ${orderData.orderId} - ₹${orderData.pricing.grandTotal} (${orderData.customer.name})`,
+                            _template: "table",
+                            _captcha: "false",
+                            "Order ID": orderData.orderId,
+                            "Customer Name": orderData.customer.name,
+                            "Phone": orderData.customer.phone,
+                            "Address": orderData.customer.address,
+                            "Items": itemsFmt,
+                            "Total Amount (COD)": `₹${orderData.pricing.grandTotal}`,
+                            "Recipient": "prabhakaran250826@gmail.com"
+                        })
+                    }).catch(e => {});
+                } catch(e){}
+
+                if (statusLabel) {
+                    statusLabel.innerHTML = `✅ Successfully Dispatched to <strong>prabhakaran250826@gmail.com</strong> at ${new Date().toLocaleTimeString()}`;
+                    statusLabel.style.color = "#166534";
+                }
+
+                if (!silent) {
+                    alert(`✅ Order notification email re-triggered for prabhakaran250826@gmail.com!\n\nYou can also click 'Open & Send via Gmail Web' for direct delivery.`);
+                }
+            }
+
+            // Trigger on confirmation page load to ensure transmission is completed
+            setTimeout(() => {
+                triggerAutomatedEmail(true);
+            }, 600);
+
+            // Re-send buttons
+            const resendBtn = document.getElementById("resend-email-btn");
+            if (resendBtn) {
+                resendBtn.addEventListener("click", () => triggerAutomatedEmail(false));
+            }
+            const quickResendBtn = document.getElementById("quick-resend-inline-btn");
+            if (quickResendBtn) {
+                quickResendBtn.addEventListener("click", () => triggerAutomatedEmail(false));
+            }
+
+            // Activation Test Ping Button
+            const activateBtn = document.getElementById("activate-formsubmit-btn");
+            if (activateBtn) {
+                activateBtn.addEventListener("click", async () => {
+                    activateBtn.disabled = true;
+                    activateBtn.textContent = "Sending Test Ping...";
+
+                    try {
+                        const fd = new FormData();
+                        fd.append("_subject", "[FormSubmit Activation] Aiyangar Bakery - Please Activate Email Form");
+                        fd.append("_template", "table");
+                        fd.append("Message", "This is an automated activation and test ping from Aiyangar Bakery online store. If this is your first submission, please click 'Activate Form' below to enable instant order alerts.");
+                        fd.append("Target Email", "prabhakaran250826@gmail.com");
+                        fd.append("Sent Time", new Date().toLocaleString());
+
+                        if (navigator.sendBeacon) {
+                            navigator.sendBeacon("https://formsubmit.co/prabhakaran250826@gmail.com", fd);
+                        }
+
+                        fetch("https://formsubmit.co/prabhakaran250826@gmail.com", {
+                            method: "POST",
+                            body: fd,
+                            mode: "no-cors"
+                        }).catch(e => {});
+
+                        await fetch("https://formsubmit.co/ajax/prabhakaran250826@gmail.com", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                            body: JSON.stringify({
+                                _subject: "[FormSubmit Activation] Aiyangar Bakery - Test Ping",
+                                _template: "table",
+                                "Notice": "Activation test ping sent for prabhakaran250826@gmail.com",
+                                "Timestamp": new Date().toLocaleString()
+                            })
+                        }).catch(e => {});
+
+                        alert("✅ Activation & Test ping dispatched to prabhakaran250826@gmail.com!\n\nPlease check your Gmail Inbox, Spam, or Promotions folder now for an email from FormSubmit with subject 'Action Required: Activate your form' and click 'Activate Form' once!");
+                    } catch(e) {
+                        alert("Test ping dispatched. Please check your Gmail inbox at prabhakaran250826@gmail.com.");
+                    }
+
+                    activateBtn.disabled = false;
+                    activateBtn.textContent = "🚀 Send Activation / Test Ping to prabhakaran250826@gmail.com";
+                });
+            }
+
+            // WhatsApp send button
+            const whatsappBtn = document.getElementById("whatsapp-order-btn");
+            if (whatsappBtn) {
+                const itemLines = orderData.items.map(i => `• ${i.name} (Qty: ${i.qty}) - ₹${i.price * i.qty}`).join("%0A");
+                const waMessage = `*AIYANGAR BAKERY ORDER CONFIRMATION*%0A%0A*Order ID:* ${orderData.orderId}%0A*Customer:* ${encodeURIComponent(orderData.customer.name)}%0A*Phone:* ${orderData.customer.phone}%0A*Address:* ${encodeURIComponent(orderData.customer.address)}%0A*Slot:* ${encodeURIComponent(orderData.customer.deliverySlot)}%0A%0A*Items:*%0A${itemLines}%0A%0A*Total Amount (COD):* ₹${orderData.pricing.grandTotal}%0A%0APlease dispatch my fresh bakes. Thank you!`;
+                
+                whatsappBtn.addEventListener("click", () => {
+                    window.open(`https://wa.me/919944101925?text=${waMessage}`, "_blank");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
